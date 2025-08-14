@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NEXUS — Nexus Official</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+  :root{
+    --bg:#0a0e13; --bg-soft:#0c1218;
+    --panel:#0f151c; --glass:rgba(18,24,32,.6);
+    --card:#121922; --chip:#101722;
+    --border:#1b2430; --divider:#131a22;
+    --text:#e6edf3; --muted:#9fb0bf;
+    --accent:#fff; --accent-soft:#cfe3ff;
+    --good:#2fb170; --warn:#e3b341; --bad:#e0564a;
+    --shadow: 0 20px 60px rgba(0,0,0,.45);
+    --r:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif; color:var(--text);
+    background:
+      radial-gradient(1200px 800px at 80% -10%, #142033 0%, transparent 60%),
+      radial-gradient(900px 700px at -10% 10%, #0f1a2a 0%, transparent 60%),
+      linear-gradient(180deg,var(--bg),var(--bg-soft));
+  }
+  a{color:inherit; text-decoration:none}
+
+  .appbar{position:sticky; top:0; z-index:100; background:linear-gradient(180deg, rgba(12,18,24,.9), rgba(12,18,24,.75)); border-bottom:1px solid var(--divider); backdrop-filter:saturate(140%) blur(10px);}
+  .wrap{max-width:1220px; margin:0 auto; padding:14px 16px}
+  .appbar .row{display:flex; align-items:center; justify-content:space-between; gap:16px}
+  .brand{display:flex; align-items:center; gap:14px}
+  .brand img{width:160px; height:auto; display:block}
+  .brand .title{font-weight:800; letter-spacing:.3px}
+  .brand .subtitle{color:#fff; font-weight:700}
+
+  .btn,.input,select,textarea{
+    background:var(--card); border:1px solid var(--border); color:#fff;
+    padding:10px 12px; border-radius:12px; outline:none; transition:.2s;
+  }
+  .btn{cursor:pointer; font-weight:700; display:inline-flex; align-items:center; gap:10px}
+  .btn.primary{background:#fff; color:#000; border-color:#fff}
+  .btn.ghost:hover{background:#0f141b}
+  .btn.tiny{padding:8px 10px}
+  .btn.lg{padding:14px 18px; font-size:1rem}
+  .input::placeholder, textarea::placeholder{color:#c7d1db80}
+  .input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(255,255,255,.06)}
+  select option{color:#000}
+
+  .hero{border-bottom:1px solid var(--divider); background:linear-gradient(180deg, rgba(18,24,32,.6), rgba(18,24,32,.2));}
+  .hero .inner{display:flex; align-items:center; justify-content:space-between; gap:20px; padding:24px 16px}
+  .hero-left{display:flex; align-items:center; gap:16px}
+  .hero-logo{width:200px; height:auto}
+  .hero-title{font-weight:800; font-size:1.6rem; letter-spacing:.4px}
+  .hero-kpis{display:flex; gap:10px; flex-wrap:wrap}
+  .kpi{background:linear-gradient(180deg,#0f161e,#0b1118); border:1px solid var(--border); border-radius:14px; padding:10px 12px; color:var(--muted); display:flex; align-items:center; gap:8px;}
+
+  .news{position:relative; overflow:hidden; border-top:1px solid var(--divider); background:linear-gradient(180deg, rgba(20,27,36,.85), rgba(16,22,31,.85));}
+  .pill{display:inline-flex; align-items:center; gap:10px; background:rgba(255,255,255,.07); border:1px solid var(--border); color:#fff; padding:8px 12px; border-radius:999px; white-space:nowrap;}
+  .pill small{color:var(--accent-soft); font-weight:800; letter-spacing:.4px}
+  .carousel{position:relative; height:42px; display:grid; align-items:center; flex:1}
+  .slide{position:absolute; inset:0; display:flex; align-items:center; gap:10px; opacity:0; transform:translateY(6px); transition:opacity .5s ease, transform .5s ease;}
+  .slide.active{opacity:1; transform:translateY(0)}
+  .slide a{text-decoration:underline; text-underline-offset:3px}
+
+  .ticker{border-top:1px solid var(--divider); background:linear-gradient(180deg, rgba(16,22,31,.85), rgba(12,18,26,.85));}
+  .ticker-inner{overflow:hidden; position:relative; height:36px}
+  .ticker-track{position:absolute; white-space:nowrap; will-change:transform; animation:marquee 30s linear infinite;}
+  .ticker:hover .ticker-track{animation-play-state:paused;}
+  .ticker-item{display:inline-flex; align-items:center; gap:8px; margin-right:32px; color:#dfe7ee}
+  .ticker-item i{opacity:.9}
+  @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+  .promo{margin-top:14px}
+  .promo-card{
+    display:flex; align-items:center; gap:18px; padding:16px;
+    background:
+      radial-gradient(800px 300px at 120% -30%, rgba(255,255,255,.08), transparent 60%),
+      linear-gradient(180deg,#0f151c,#0b1219);
+    border:1px solid var(--border); border-radius:18px; box-shadow:var(--shadow);
+  }
+  .promo-logo{width:72px; height:72px; border-radius:16px; object-fit:cover; border:1px solid var(--border); background:#0e131a}
+  .promo-title{font-weight:900; font-size:1.2rem}
+  .promo-desc{color:var(--muted)}
+  .promo-actions{display:flex; gap:10px; align-items:center; margin-top:8px}
+
+  nav.tabs{display:flex; gap:10px; padding:14px 16px}
+  .tab{padding:10px 14px; border-radius:999px; background:var(--chip); border:1px solid var(--border); color:#fff; cursor:pointer; font-weight:800; letter-spacing:.2px;}
+  .tab.active{background:#fff; color:#000; border-color:#fff}
+
+  .panel{background:linear-gradient(180deg, var(--panel), #0d131a); border:1px solid var(--border); border-radius:18px; box-shadow:var(--shadow); padding:16px}
+
+  .tools{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:10px}
+  .chip{background:var(--chip); border:1px solid var(--border); padding:6px 10px; border-radius:999px; color:#fff; cursor:pointer; font-weight:700}
+  .chip.active{background:#fff; color:#000; border-color:#fff}
+
+  .table{width:100%; border-collapse:separate; border-spacing:0 10px}
+  .table thead th{color:var(--muted); text-align:left; font-size:.9rem; padding:0 10px}
+  .table tbody tr td{background:var(--card); border:1px solid var(--border); padding:12px 10px; vertical-align:top}
+  .table tbody tr td:first-child{border-top-left-radius:12px; border-bottom-left-radius:12px}
+  .table tbody tr td:last-child{border-top-right-radius:12px; border-bottom-right-radius:12px}
+  .thumb{width:84px; height:64px; object-fit:cover; border-radius:8px; border:1px solid var(--border); cursor:pointer}
+
+  .table.admin-table{ border-spacing:0 8px; }
+  .table.admin-table tbody tr td{ vertical-align:middle; padding:10px 12px; }
+  .table.admin-table .row-actions{display:flex; align-items:center; gap:12px; white-space:nowrap}
+  .table.admin-table .row-actions .btn{ height:36px; }
+  .table.admin-table tbody tr td:not(:first-child):not(:last-child){ border-radius:0; }
+
+  .sev{font-weight:800}
+  .sev.low{color:var(--good)} .sev.mid{color:var(--warn)} .sev.high{color:var(--bad)}
+  .tag{display:inline-flex; gap:8px; align-items:center; padding:6px 10px; border:1px solid var(--border); border-radius:999px; color:#fff; background:var(--chip)}
+  .empty{padding:30px; text-align:center; color:var(--muted)}
+
+  .ally-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:14px}
+  .ally{background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px; display:flex; gap:14px}
+  .ally .logo{width:56px; height:56px; border-radius:50%; object-fit:cover; border:1px solid var(--border)}
+  .ally .name{font-weight:800}
+  .ally .desc{color:var(--muted)}
+
+  dialog{border:none; padding:0; background:transparent}
+  .modal{background:var(--panel); border:1px solid var(--border); border-radius:16px; width:min(780px,96vw); box-shadow:var(--shadow)}
+  .modal header{padding:14px 16px; display:flex; align-items:center; justify-content:space-between}
+  .modal .body{padding:16px}
+  .row{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  @media (max-width:760px){.row{grid-template-columns:1fr}}
+  .field{display:flex; flex-direction:column; gap:8px}
+  label{font-weight:700}
+  textarea{min-height:110px; resize:vertical}
+  .footer{display:flex; gap:10px; justify-content:flex-end; padding:12px 16px 16px}
+  .ev-grid{display:flex; gap:10px; flex-wrap:wrap}
+  .ev-item{position:relative}
+  .ev-item img{width:120px; height:90px; object-fit:cover; border-radius:10px; border:1px solid var(--border); cursor:pointer}
+  .ev-del{position:absolute; top:-8px; right:-8px; width:24px; height:24px; border-radius:50%; border:1px solid var(--border); background:#000; color:#fff; display:grid; place-items:center; cursor:pointer}
+  #lightbox img{max-width:92vw; max-height:82vh; border-radius:12px; border:1px solid var(--border)}
+  #lightbox .modal{width:auto}
+  .toast{position:fixed; right:16px; bottom:16px; background:#000; border:1px solid #111; color:#fff; padding:12px 14px; border-radius:12px; display:none}
+  .toast.show{display:block; animation:pop .2s ease}
+  @keyframes pop{from{transform:translateY(6px); opacity:0} to{transform:translateY(0); opacity:1)}
+
+  .subtabs{display:flex; gap:8px; margin:4px 0 12px}
+  .subtab{padding:8px 12px; border-radius:10px; background:var(--chip); border:1px solid var(--border); color:#fff; cursor:pointer; font-weight:700}
+  .subtab.active{background:#fff; color:#000; border-color:#fff}
+  .section{display:none}
+  .section.show{display:block}
+
+  /* ==== MODO MÓVIL ==== */
+@media (max-width: 600px) {
+  .wrap {
+    padding: 10px;
+  }
+  .appbar .row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .brand img {
+    width: 120px;
+  }
+  .hero .inner {
+    flex-direction: column;
+    text-align: center;
+  }
+  .hero-logo {
+    width: 140px;
+  }
+  .hero-title {
+    font-size: 1.2rem;
+  }
+  .hero-kpis {
+    justify-content: center;
+  }
+  .promo-card {
+    flex-direction: column;
+    text-align: center;
+  }
+  .promo-logo {
+    width: 80px !important;
+    height: 80px !important;
+  }
+  nav.tabs {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .tools {
+    justify-content: center;
+  }
+  .chip {
+    font-size: 0.85rem;
+  }
+  .table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .table th, .table td {
+    padding: 8px 6px;
+    font-size: 0.85rem;
+  }
+  .ally-grid {
+    grid-template-columns: 1fr;
+  }
+  .ally {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .ally .logo {
+    width: 80px;
+    height: 80px;
+  }
+  .modal {
+    width: 96vw !important;
+  }
+  .row {
+    grid-template-columns: 1fr !important;
+  }
+  .btn.lg {
+    font-size: 0.9rem;
+    padding: 12px 14px;
+  }
+  .ticker-inner {
+    height: auto;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<!-- APPBAR -->
+<div class="appbar">
+  <div class="wrap">
+    <div class="row">
+      <div class="brand">
+        <img src="logo-nexus.png" alt="NEXUS"/>
+        <div class="title">NEXUS — <span class="subtitle">Nexus Official</span></div>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap">
+        <input id="q" class="input" placeholder="Buscar (⌘/Ctrl + K)"/>
+        <select id="sortSel" title="Ordenar">
+          <option value="date_desc">Fecha ↓</option>
+          <option value="date_asc">Fecha ↑</option>
+          <option value="sev_desc">Severidad ↓</option>
+          <option value="sev_asc">Severidad ↑</option>
+          <option value="user_asc">Usuario A–Z</option>
+        </select>
+        <button id="btnView" class="btn ghost tiny"><i class="fa fa-grip-lines"></i> Vista</button>
+        <button id="btnLogin" class="btn primary tiny"><i class="fa fa-user-shield"></i> <span id="loginText">Entrar</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap inner">
+    <div class="hero-left">
+      <img class="hero-logo" src="logo-nexus.png" alt="NEXUS"/>
+      <div>
+        <div class="hero-title">Seguridad comunitaria para Discord & Telegram</div>
+        <div class="hero-kpis">
+          <div class="kpi"><i class="fa fa-shield-halved"></i> Listas públicas de reportes (sin datos personales)</div>
+          <div class="kpi"><i class="fa fa-handshake"></i> Servidores aliados y verificados</div>
+          <div class="kpi"><i class="fa fa-bolt"></i> Evidencias con vista previa</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEWS (Carrusel) -->
+  <div class="news">
+    <div class="wrap" style="display:flex; align-items:center; gap:12px; padding:10px 16px">
+      <span class="pill"><small>NEWS</small> <i class="fa fa-tower-broadcast"></i> Actualizaciones de NEXUS</span>
+      <div class="carousel" id="carousel"></div>
+      <a class="pill" href="#/aliados"><i class="fa fa-compass"></i> Ver aliados</a>
+    </div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="wrap ticker-inner">
+      <div id="tickerTrack" class="ticker-track"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO (Top Server) -->
+<section class="wrap promo" id="promoSection" style="display:none">
+  <div class="promo-card">
+    <img id="promoLogo" class="promo-logo top-server-logo" alt="logo servidor"/>
+    <div style="flex:1">
+      <div class="pill top-server-badge" style="margin-bottom:6px">
+        <i class="fa fa-fire"></i> TOP SERVER
+      </div>
+      <div class="promo-title" id="promoName">—</div>
+      <div class="promo-desc" id="promoDesc" style="margin-top:6px">—</div>
+      <div class="promo-actions">
+        <a id="promoInvite" target="_blank" rel="noopener" class="btn primary lg">
+          <i class="fa fa-door-open"></i> Unirse
+        </a>
+        <a href="#/aliados" class="btn ghost lg">
+          <i class="fa fa-handshake"></i> Ver más aliados
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Estilo flameante para el Top Server */
+  .top-server-badge {
+    background: linear-gradient(45deg, #ff9800, #ffc107, #ff5722);
+    border: none !important;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 0.5px;
+    box-shadow: 0 0 10px rgba(255,140,0,0.7);
+    animation: flameGlow 1.5s ease-in-out infinite alternate;
+    text-transform: uppercase;
+  }
+  @keyframes flameGlow {
+    0% { box-shadow: 0 0 8px rgba(255,87,34,0.6), 0 0 20px rgba(255,152,0,0.4); }
+    100% { box-shadow: 0 0 12px rgba(255,87,34,0.8), 0 0 28px rgba(255,152,0,0.6); }
+  }
+
+  /* Imagen destacada Top Server */
+  .top-server-logo {
+    width: 100px !important;
+    height: 100px !important;
+    border-radius: 20px;
+    object-fit: cover;
+    border: 3px solid transparent;
+    background-image: linear-gradient(#101722, #101722), linear-gradient(45deg, #ff9800, #ffc107, #ff5722);
+    background-origin: border-box;
+    background-clip: content-box, border-box;
+    box-shadow: 0 0 12px rgba(255,140,0,0.6);
+    animation: flameBorder 1.8s ease-in-out infinite alternate;
+  }
+  @keyframes flameBorder {
+    0% { box-shadow: 0 0 8px rgba(255,87,34,0.6), 0 0 18px rgba(255,152,0,0.5); }
+    100% { box-shadow: 0 0 14px rgba(255,87,34,0.9), 0 0 28px rgba(255,152,0,0.7); }
+  }
+</style>
+
+
+<!-- TABS -->
+<div class="wrap">
+  <nav class="tabs" style="padding-left:0">
+    <button class="tab active" data-tab="reportes"><i class="fa fa-list-check"></i>&nbsp; Reportes</button>
+    <button class="tab" data-tab="aliados"><i class="fa fa-handshake"></i>&nbsp; Aliados</button>
+    <button class="tab" data-tab="admin" id="tabAdmin" style="display:none"><i class="fa fa-sliders"></i>&nbsp; Admin</button>
+  </nav>
+</div>
+
+<!-- MAIN -->
+<main class="wrap" style="margin-top:8px">
+
+  <!-- Reportes -->
+  <section id="view-reportes" class="panel">
+    <div class="tools">
+      <span class="chip" data-chip="pf:Discord"><i class="fa-brands fa-discord"></i> Discord</span>
+      <span class="chip" data-chip="pf:Telegram"><i class="fa-brands fa-telegram"></i> Telegram</span>
+      <span class="chip" data-chip="sev:alta"><i class="fa fa-circle"></i> Alta</span>
+      <span class="chip" data-chip="sev:media"><i class="fa fa-circle"></i> Media</span>
+      <span class="chip" data-chip="sev:baja"><i class="fa fa-circle"></i> Baja</span>
+      <span class="chip" data-chip="clear"><i class="fa fa-xmark"></i> Limpiar filtros</span>
+    </div>
+    <div id="tableWrap"></div>
+    <div style="margin-top:8px; color:var(--muted); font-size:.9rem">Leyenda: <b class="sev high">ALTA</b>, <b class="sev mid">MEDIA</b>, <b class="sev low">BAJA</b></div>
+  </section>
+
+  <!-- Aliados -->
+  <section id="view-aliados" class="panel" style="display:none">
+    <div id="allyWrap"></div>
+  </section>
+
+  <!-- Admin -->
+  <section id="view-admin" class="panel" style="display:none">
+    <div class="subtabs">
+      <button class="subtab active" data-sub="admin-rep"><i class="fa fa-database"></i> Reportes</button>
+      <button class="subtab" data-sub="admin-ally"><i class="fa fa-handshake"></i> Aliados</button>
+      <button class="subtab" data-sub="admin-conf"><i class="fa fa-gear"></i> Configuración</button>
+    </div>
+
+    <!-- Admin: Reportes -->
+    <div id="admin-rep" class="section show">
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px">
+        <button class="btn ghost" id="btnNew"><i class="fa fa-plus"></i> Nuevo reporte</button>
+        <button class="btn ghost" id="btnExport"><i class="fa fa-download"></i> Exportar</button>
+        <label class="btn ghost" for="importFile"><i class="fa fa-upload"></i> Importar</label>
+        <input id="importFile" type="file" accept="application/json" hidden>
+      </div>
+      <div id="adminTable"></div>
+    </div>
+
+    <!-- Admin: Aliados -->
+    <div id="admin-ally" class="section">
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px">
+        <button class="btn ghost" id="btnNewAlly"><i class="fa fa-plus"></i> Nuevo aliado</button>
+        <button class="btn ghost" id="btnExportAlly"><i class="fa fa-download"></i> Exportar</button>
+        <label class="btn ghost" for="importAlly"><i class="fa fa-upload"></i> Importar</label>
+        <input id="importAlly" type="file" accept="application/json" hidden>
+      </div>
+      <div id="adminAllies"></div>
+    </div>
+
+    <!-- Admin: Configuración -->
+    <div id="admin-conf" class="section">
+      <div style="display:grid; gap:16px">
+        <div class="panel" style="padding:12px; background:var(--card)">
+          <h3 style="margin:0 0 8px 0">Carrusel de noticias</h3>
+          <div class="row">
+            <div class="field">
+              <label>Icono (FontAwesome, ej. <code>fa-shield-halved</code>)</label>
+              <input id="newsIcon" class="input" placeholder="fa-shield-halved"/>
+            </div>
+            <div class="field">
+              <label>Texto</label>
+              <input id="newsText" class="input" placeholder="Mensaje del carrusel..."/>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Link (opcional)</label>
+              <input id="newsHref" class="input" placeholder="https://... (#/aliados, etc.)"/>
+            </div>
+            <div class="field" style="align-items:flex-end">
+              <button id="btnAddNews" class="btn primary"><i class="fa fa-plus"></i> Añadir/Actualizar</button>
+            </div>
+          </div>
+          <div id="newsList"></div>
+        </div>
+
+        <div class="panel" style="padding:12px; background:var(--card)">
+          <h3 style="margin:0 0 8px 0">Línea de noticias (Ticker)</h3>
+          <div class="row">
+            <div class="field">
+              <label>Texto de la línea (separar ítems con “ | ”)</label>
+              <input id="tickerText" class="input" placeholder="NEXUS busca la seguridad del cliente | Pásate por Aliados para ver los servidores que nos respaldan"/>
+            </div>
+            <div class="field">
+              <label>Velocidad (segundos por ciclo)</label>
+              <input id="tickerSpeed" type="number" class="input" min="8" max="120" step="1" placeholder="30"/>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; justify-content:flex-end">
+            <button id="btnSaveTicker" class="btn primary"><i class="fa fa-floppy-disk"></i> Guardar ticker</button>
+          </div>
+        </div>
+
+        <div class="panel" style="padding:12px; background:var(--card)">
+          <h3 style="margin:0 0 8px 0">Servidor en promoción</h3>
+          <div class="row">
+            <div class="field">
+              <label>Seleccionar aliado</label>
+              <select id="promoSelect"></select>
+            </div>
+            <div class="field" style="align-items:flex-end">
+              <div style="display:flex; gap:10px">
+                <button id="btnSetPromo" class="btn primary"><i class="fa fa-star"></i> Establecer promoción</button>
+                <button id="btnClearPromo" class="btn ghost"><i class="fa fa-ban"></i> Quitar promoción</button>
+              </div>
+            </div>
+          </div>
+          <div style="color:var(--muted); font-size:.9rem">También puedes promocionar desde <b>Admin → Aliados</b> en el botón “Promocionar”.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Modal Reporte -->
+<dialog id="dlg">
+  <div class="modal">
+    <header>
+      <b id="dlgTitle">Nuevo reporte</b>
+      <button class="btn tiny ghost" onclick="closeDlg()"><i class="fa fa-times"></i> Cerrar</button>
+    </header>
+    <div class="body">
+      <div class="row">
+        <div class="field"><label>Plataforma</label>
+          <select id="fPlatform"><option>Discord</option><option>Telegram</option></select></div>
+        <div class="field"><label>Usuario (@)</label>
+          <input id="fUser" class="input" placeholder="@usuario#0001 o @usuario"/></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>Severidad</label>
+          <select id="fSeverity"><option value="baja">Baja</option><option value="media">Media</option><option value="alta">Alta</option></select></div>
+        <div class="field"><label>Fecha</label>
+          <input id="fDate" type="date" class="input"/></div>
+      </div>
+      <div class="field"><label>Motivo / Descripción</label>
+        <textarea id="fReason" class="input" placeholder="Ej: Flood y spam masivo con enlaces."></textarea></div>
+
+      <div class="field">
+        <label>Evidencias (imágenes)</label>
+        <div class="ev-grid" id="evPreview"></div>
+        <div style="display:flex; gap:10px; align-items:center; margin-top:8px">
+          <label class="btn ghost tiny" for="fImages"><i class="fa fa-image"></i> Agregar imágenes</label>
+          <input id="fImages" type="file" accept="image/*" multiple hidden>
+          <span style="color:var(--muted); font-size:.9rem">Se guardan como Base64 en la BD (prototipo).</span>
+        </div>
+      </div>
+      <div class="field"><label>Enlace externo (opcional)</label>
+        <input id="fEvidenceURL" class="input" placeholder="https://... (ticket/post/prueba)"/>
+      </div>
+      <div class="field"><label>Tags (coma separada)</label>
+        <input id="fTags" class="input" placeholder="spam, phishing"/></div>
+    </div>
+    <div class="footer">
+      <button class="btn ghost" onclick="closeDlg()">Cancelar</button>
+      <button class="btn primary" id="btnSave"><i class="fa fa-floppy-disk"></i> Guardar</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Modal Aliado -->
+<dialog id="dlgAlly">
+  <div class="modal">
+    <header>
+      <b id="dlgAllyTitle">Nuevo aliado</b>
+      <button class="btn tiny ghost" onclick="closeDlgAlly()"><i class="fa fa-times"></i> Cerrar</button>
+    </header>
+    <div class="body">
+      <div class="row">
+        <div class="field"><label>Nombre del servidor</label>
+          <input id="aName" class="input" placeholder="NEXUS Hub"/></div>
+        <div class="field"><label>Invitación Discord</label>
+          <input id="aInvite" class="input" placeholder="https://discord.gg/XXXXX"/></div>
+      </div>
+      <div class="field"><label>Descripción</label>
+        <textarea id="aDesc" class="input" placeholder="Servidor aliado que apoya la iniciativa NEXUS."></textarea></div>
+      <div class="row">
+        <div class="field"><label>Tags (coma separada)</label>
+          <input id="aTags" class="input" placeholder="seguridad, soporte"/></div>
+        <div class="field">
+          <label>Foto del servidor</label>
+          <div style="display:flex; align-items:center; gap:10px">
+            <img id="aLogoPrev" src="" alt="logo" style="width:64px; height:64px; border-radius:50%; border:1px solid var(--border); object-fit:cover; background:#0e131a"/>
+            <label class="btn ghost tiny" for="aLogo"><i class="fa fa-image"></i> Cargar foto</label>
+            <input id="aLogo" type="file" accept="image/*" hidden>
+            <button class="btn ghost tiny" id="aLogoClear" style="display:none"><i class="fa fa-trash"></i> Quitar</button>
+          </div>
+          <div class="hint" style="color:var(--muted); font-size:.9rem; margin-top:6px">Opcional. Se guarda Base64 en la BD.</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <button class="btn ghost" onclick="closeDlgAlly()">Cancelar</button>
+      <button class="btn primary" id="btnSaveAlly"><i class="fa fa-floppy-disk"></i> Guardar</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Modal Login -->
+<dialog id="dlgLogin">
+  <div class="modal">
+    <header>
+      <b>Iniciar sesión</b>
+      <button class="btn tiny ghost" onclick="closeLogin()"><i class="fa fa-times"></i> Cerrar</button>
+    </header>
+    <div class="body">
+      <div class="row">
+        <div class="field"><label>Email</label>
+          <input id="loginEmail" class="input" placeholder="admin@nexus.local"/></div>
+        <div class="field"><label>Contraseña</label>
+          <input id="loginPass" type="password" class="input" placeholder="••••••••"/></div>
+      </div>
+    </div>
+    <div class="footer">
+      <button class="btn ghost" onclick="closeLogin()">Cancelar</button>
+      <button class="btn primary" onclick="doLogin()"><i class="fa fa-right-to-bracket"></i> Entrar</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Lightbox + Toast -->
+<dialog id="lightbox">
+  <div class="modal" style="padding:14px">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px">
+      <b>Vista previa</b>
+      <button class="btn tiny ghost" onclick="closeLightbox()"><i class="fa fa-times"></i> Cerrar</button>
+    </div>
+    <div style="display:grid; place-items:center; padding:8px">
+      <img id="lightboxImg" src="" alt="preview"/>
+    </div>
+  </div>
+</dialog>
+<div id="toast" class="toast"></div>
+<!-- Supabase SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  /* ====== Supabase (PROD) ====== */
+  const SUPABASE_URL  = 'https://swkoakzmklgmghvgavws.supabase.co';
+  const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN3a29ha3pta2xnbWdodmdhdndzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTUxNDUyMTcsImV4cCI6MjA3MDcyMTIxN30.wKgZqPysKaUHiF7iRvyGGqZfH2ActUmBSgPK_Z8JRWc';
+  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON, { auth: { persistSession:true, autoRefreshToken:true }});
+
+  /* ===== Local config (solo carrusel/ticker por ahora) ===== */
+  const KEY_NEWS='nexus_news_v1';
+  const KEY_TICK='nexus_ticker_v1';
+  const KEY_PROMO_CACHE='nexus_promo_cache_v1';
+
+  /* ===== Estado ===== */
+  let isAdmin=false, dense=false;
+  let reports = [];
+  let allies  = [];
+  let promo   = null;
+  let news    = read(KEY_NEWS) || seedNews();
+  let ticker  = read(KEY_TICK) || seedTicker();
+  let filter={pf:'',sev:''}, evidenceImgsTemp=[], editIndex=null, editAllyIndex=null, allyLogoTemp='';
+  let carouselTimer=null;
+
+  /* ===== Utils ===== */
+  function read(k){ try{return JSON.parse(localStorage.getItem(k))}catch{return null} }
+  function write(k,v){ localStorage.setItem(k, JSON.stringify(v)) }
+  function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200) }
+  function sevRank(s){ const v=(s||'').toString().toLowerCase(); return v==='alta'?3:v==='media'?2:1 }
+  function escapeHtml(s=''){ const map={"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}; return s.replace(/[&<>"']/g, c=>map[c]); }
+  function isDiscordInvite(u){ try{ const x=new URL(u); return /(discord\.gg|discord\.com)\/(invite|.+)/.test(x.hostname+x.pathname) }catch{return false} }
+  function fileToDataURL(file){ return new Promise((res,rej)=>{ const fr=new FileReader(); fr.onload=()=>res(fr.result); fr.onerror=rej; fr.readAsDataURL(file); }); }
+  function byId(id){ return document.getElementById(id) }
+
+  /* ===== Seeds (UI) ===== */
+  function seedNews(){
+    const arr = [
+      {icon:'fa-shield-halved', text:'NEXUS protege a los usuarios: reportes públicos, sin datos personales.'},
+      {icon:'fa-handshake-angle', text:'Visita “Aliados”: servidores que respaldan y aplican nuestras normas.', href:'#/aliados'},
+      {icon:'fa-bullhorn', text:'¿Tienes evidencias? Súbelas al crear un reporte y compártelas con la comunidad.'}
+    ];
+    write(KEY_NEWS, arr); return arr;
+  }
+  function seedTicker(){
+    const obj = { text:'NEXUS busca la seguridad del cliente | Pásate por Aliados para ver los servidores que nos respaldan | Reportes verificados con evidencias', speed:30 };
+    write(KEY_TICK, obj); return obj;
+  }
+
+  /* ===== Carousel/Ticker/Promo UI ===== */
+  function renderCarousel(){
+    const cont=byId('carousel'); cont.innerHTML='';
+    if(carouselTimer){ clearInterval(carouselTimer); carouselTimer=null; }
+    news.forEach((n,i)=>{
+      const el=document.createElement('div');
+      el.className='slide'+(i===0?' active':'');
+      const body = n.href ? `<a href="${n.href}">${escapeHtml(n.text)}</a>` : escapeHtml(n.text);
+      el.innerHTML = `<i class="fa ${n.icon||'fa-circle-info'}"></i> <span>${body}</span>`;
+      cont.appendChild(el);
+    });
+    if(news.length<=1) return;
+    let idx=0;
+    carouselTimer=setInterval(()=>{
+      const slides=[...cont.querySelectorAll('.slide')];
+      slides.forEach(s=>s.classList.remove('active'));
+      idx=(idx+1)%slides.length;
+      slides[idx].classList.add('active');
+    }, 3800);
+  }
+  function renderTicker(){
+    const track = byId('tickerTrack');
+    const items = (ticker.text||'').split('|').map(s=>s.trim()).filter(Boolean);
+    if(!items.length){ track.innerHTML=''; return; }
+    const row = items.map(t=>`<span class="ticker-item"><i class="fa fa-newspaper"></i> ${escapeHtml(t)}</span>`).join('');
+    track.innerHTML = `<div class="ticker-row">${row}</div><div class="ticker-row">${row}</div>`;
+    track.style.animationDuration = (Number(ticker.speed)||30) + 's';
+  }
+  function renderPromo(){
+    const sec = byId('promoSection');
+    if(!promo){ sec.style.display='none'; return; }
+    sec.style.display='block';
+    byId('promoName').textContent = promo.name||'Servidor';
+    byId('promoDesc').textContent = promo.desc||'';
+    byId('promoInvite').href = promo.invite||'#';
+    const logo = promo.logo || 'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2272%22 height=%2272%22><rect width=%2272%22 height=%2272%22 rx=%2216%22 fill=%22%23101722%22/></svg>';
+    byId('promoLogo').src = logo;
+  }
+
+  /* ===== Tabs / Filtros / Controles ===== */
+  const tabs=document.querySelectorAll('.tab');
+  const views={ reportes:byId('view-reportes'), aliados:byId('view-aliados'), admin:byId('view-admin') };
+  function setTab(name){
+    tabs.forEach(t=>t.classList.toggle('active,', t.dataset.tab===name)); // typo deliberado? no
+    tabs.forEach(t=>t.classList.toggle('active', t.dataset.tab===name));
+    Object.entries(views).forEach(([k,el])=> el.style.display=(k===name?'block':'none'));
+    if(name==='reportes') renderTable();
+    if(name==='aliados') renderAllies();
+    if(name==='admin'){ if(!isAdmin){ setTab('reportes'); toast('Solo administradores.'); } else { renderAdmin(); } }
+    location.hash='#/'+name;
+  }
+  addEventListener('hashchange', ()=>{
+    const h=location.hash.replace('#/','')||'reportes';
+    setTab((h==='admin'&&!isAdmin)?'reportes':h);
+  });
+
+  const q=byId('q'), sortSel=byId('sortSel');
+  q.addEventListener('input', renderTable); sortSel.addEventListener('change', renderTable);
+  byId('btnView').addEventListener('click', ()=>{ dense=!dense; document.documentElement.style.setProperty('--r', dense?'10px':'14px'); renderTable(); });
+  document.querySelectorAll('.tabs .tab').forEach(b=> b.addEventListener('click', ()=> setTab(b.dataset.tab)));
+
+  document.querySelectorAll('.chip').forEach(c=> c.addEventListener('click', ()=>{
+    const v=c.dataset.chip;
+    if(v==='clear'){ filter={pf:'',sev:''}; document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active')); renderTable(); return; }
+    const [k,val]=v.split(':'); filter[k]=(filter[k]===val?'':val);
+    document.querySelectorAll(`.chip[data-chip^="${k}:"]`).forEach(x=>x.classList.remove('active'));
+    if(filter[k]) c.classList.add('active');
+    renderTable();
+  }));
+
+  /* ====== DATA ACCESS (Supabase) ====== */
+  function uiToReportPayloadBase(){
+    const username = (fUser.value||'').trim().slice(0,80);
+    const reason   = (fReason.value||'').trim().slice(0,2000);
+    const tagsArr  = (fTags.value||'').split(',').map(t=>t.trim()).filter(Boolean).slice(0,12);
+
+    return {
+      date_reported: fDate.value ? new Date(fDate.value).toISOString() : new Date().toISOString(),
+      username,
+      reason,
+      evidence_urls: Array.isArray(evidenceImgsTemp) ? evidenceImgsTemp.filter(s=>typeof s==='string').slice(0,8) : [],
+      tags: tagsArr
+    };
+  }
+  function buildReportVariants(){
+    const base = uiToReportPayloadBase();
+    const sev  = (fSeverity.value||'baja').toLowerCase();
+    const pfUI = (fPlatform.value||'Discord');
+
+    const v1 = {
+      ...base,
+      platform: (pfUI === 'Telegram') ? 'telegram' : 'discord',
+      severity: sev
+    };
+    const v2 = {
+      ...base,
+      platform: (pfUI === 'Telegram') ? 'Telegram' : 'Discord',
+      severity: sev === 'alta' ? 'Alta' : sev === 'media' ? 'Media' : 'Baja'
+    };
+    const { evidence_urls, tags, ...rest } = v1;
+    const v3 = { ...rest };
+    return [v1, v2, v3];
+  }
+
+  function normalizeReport(r){
+    const plat = (r.platform||'').toString();
+    const platNorm = plat.toLowerCase()==='telegram' ? 'Telegram' : 'Discord';
+    const sev = (r.severity||'').toString().toLowerCase();
+    return {
+      id:r.id,
+      platform: platNorm,
+      user: r.username,
+      reason: r.reason,
+      severity: sev || 'baja',
+      date: r.date_reported,
+      images: Array.isArray(r.evidence_urls) ? r.evidence_urls : [],
+      evidenceURL:'',
+      tags: Array.isArray(r.tags)? r.tags : []
+    };
+  }
+  function normalizeAlly(a){
+    return {
+      id:a.id,
+      name:a.name,
+      invite:a.invite_url,
+      desc:a.description||'',
+      tags:Array.isArray(a.tags)?a.tags:[],
+      logo:a.logo_url||''
+    };
+  }
+
+  async function fetchReports(){
+    const { data, error } = await supabase
+      .from('reports')
+      .select('id, platform, username, reason, severity, date_reported, evidence_urls, tags')
+      .order('date_reported',{ascending:false});
+    if(error){ console.error(error); toast('Error cargando reportes'); return; }
+    reports = (data||[]).map(normalizeReport);
+  }
+
+  // NO unshift para evitar duplicados en UI; siempre recargar de BD
+  async function insertReport(){
+    const variants = buildReportVariants();
+    let lastError = null, inserted = null;
+
+    for (const payload of variants){
+      try{
+        const { data, error } = await supabase.from('reports').insert(payload).select();
+        if(error){ lastError = error; continue; }
+        inserted = data && data[0];
+        break;
+      }catch(err){
+        lastError = err; continue;
+      }
+    }
+    if(!inserted){
+      console.error('[Insert Report] Error:', lastError);
+      toast('No se pudo guardar: ' + (lastError?.message || 'permiso/validación'));
+      return false;
+    }
+    return true;
+  }
+
+  async function updateReport(id){
+    const variants = buildReportVariants();
+    let lastError = null, ok = false;
+
+    for(const payload of variants){
+      try{
+        const { error } = await supabase.from('reports').update(payload).eq('id', id);
+        if(error){ lastError = error; continue; }
+        ok = true; break;
+      }catch(err){
+        lastError = err; continue;
+      }
+    }
+    if(!ok){
+      console.error('[Update Report] Error:', lastError);
+      toast('No se pudo actualizar: ' + (lastError?.message || 'permiso/validación'));
+    }
+    return ok;
+  }
+  async function deleteReport(id){
+    const { error } = await supabase.from('reports').delete().eq('id', id);
+    if(error){ console.error(error); toast('No se pudo eliminar'); return false; }
+    return true;
+  }
+
+  async function fetchAllies(){
+    const { data, error } = await supabase
+      .from('allies')
+      .select('id, name, invite_url, description, tags, logo_url')
+      .order('name',{ascending:true});
+    if(error){ console.error(error); toast('Error cargando aliados'); return; }
+    allies = (data||[]).map(normalizeAlly);
+  }
+  async function insertAlly(obj){
+    const payload = {
+      name: obj.name,
+      invite_url: obj.invite,
+      description: obj.desc,
+      tags: obj.tags || [],
+      logo_url: obj.logo && obj.logo.startsWith('data:image') ? obj.logo : null
+    };
+    const { data, error } = await supabase.from('allies').insert(payload).select();
+    if(error){ console.error(error); toast('No se pudo guardar aliado'); return null; }
+    return normalizeAlly(data[0]);
+  }
+  async function updateAlly(id, obj){
+    const payload = {
+      name: obj.name,
+      invite_url: obj.invite,
+      description: obj.desc,
+      tags: obj.tags || [],
+      logo_url: obj.logo && obj.logo.startsWith('data:image') ? obj.logo : null
+    };
+    const { error } = await supabase.from('allies').update(payload).eq('id', id);
+    if(error){ console.error(error); toast('No se pudo actualizar aliado'); return false; }
+    return true;
+  }
+  async function deleteAlly(id){
+    const { error } = await supabase.from('allies').delete().eq('id', id);
+    if(error){ console.error(error); toast('No se pudo eliminar aliado'); return false; }
+    return true;
+  }
+
+  async function fetchPromo(){
+    const { data, error } = await supabase.from('promotion').select('ally_id').limit(1);
+    if(error){ console.error(error); return; }
+    if(!data || !data.length){ promo=null; renderPromo(); return; }
+
+    const allyId = data[0].ally_id;
+    let ally = allies.find(a=>a.id===allyId);
+
+    if(!ally){
+      const { data: singleAlly } = await supabase
+        .from('allies')
+        .select('id, name, invite_url, description, tags, logo_url')
+        .eq('id', allyId)
+        .single();
+      ally = singleAlly ? normalizeAlly(singleAlly) : null;
+    }
+
+    if(ally){
+      promo = { 
+        name: ally.name, 
+        invite: ally.invite, 
+        desc: ally.desc || '', 
+        logo: ally.logo || 'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2272%22 height=%2272%22><rect width=%2272%22 height=%2272%22 rx=%2216%22 fill=%22%23101722%22/></svg>'
+      };
+      write(KEY_PROMO_CACHE, promo);
+    } else {
+      promo = null;
+    }
+    renderPromo();
+  }
+
+async function setPromotion(allyId) {
+  const { error: delErr } = await supabase.from('promotion').delete().neq('id', 0);
+
+    if (delErr) {
+      console.error("Error al borrar promo:", delErr);
+      alert("Error al borrar promo: " + (delErr.message || JSON.stringify(delErr)));
+      return false;
+    }
+    const { error: insErr } = await supabase.from('promotion').insert({ ally_id: allyId });
+    if (insErr) {
+      console.error("Error al insertar promo:", insErr);
+      alert("Error al insertar promo: " + (insErr.message || JSON.stringify(insErr)));
+      return false;
+    }
+    toast('Promoción actualizada');
+    await fetchAllies();
+    await fetchPromo();
+    return true;
+  }
+
+  async function clearPromotion(){
+    const { error } = await supabase.from('promotion').delete().neq('ally_id', '00000000-0000-0000-0000-000000000000');
+    if(error){ console.error(error); toast('No se pudo quitar promoción'); return false; }
+    promo=null; renderPromo(); toast('Promoción desactivada');
+    return true;
+  }
+
+  /* ===== Login / Auth ===== */
+  const btnLogin=byId('btnLogin'), loginText=byId('loginText'), tabAdmin=byId('tabAdmin');
+  const dlgLogin=byId('dlgLogin');
+  function setAdmin(state){
+    isAdmin=state;
+    loginText.textContent = isAdmin ? 'Salir' : 'Entrar';
+    tabAdmin.style.display = isAdmin ? 'inline-flex' : 'none';
+    if(!isAdmin && location.hash==='#/admin') setTab('reportes');
+  }
+  function openLogin(){ dlgLogin.showModal(); }
+  function closeLogin(){ dlgLogin.close(); }
+
+  async function doLogin(){
+    const email = byId('loginEmail').value.trim();
+    const pass  = byId('loginPass').value;
+    if(!email || !pass){ toast('Email y contraseña son obligatorios'); return; }
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password: pass });
+    if(error){ toast('Credenciales inválidas'); return; }
+    closeLogin();
+    await refreshAuthState();
+    toast('Sesión iniciada');
+  }
+  async function logout(){
+    await supabase.auth.signOut();
+    setAdmin(false);
+    toast('Sesión cerrada');
+  }
+  async function refreshAuthState(){
+    const { data: { user } } = await supabase.auth.getUser();
+    const role = user?.app_metadata?.role;
+    setAdmin(role === 'admin');
+  }
+  btnLogin.addEventListener('click', async ()=>{
+    const { data: { user } } = await supabase.auth.getUser();
+    if(user){ await logout(); } else { openLogin(); }
+  });
+  supabase.auth.onAuthStateChange((_event, _session)=>{ refreshAuthState().then(loadAll); });
+
+  /* ===== UI: Reportes ===== */
+  const tableWrap=byId('tableWrap');
+  function renderTable(){
+    const term=(q.value||'').toLowerCase().trim();
+    let arr=reports.filter(r=>{
+      const okPf=!filter.pf||r.platform===filter.pf;
+      const okSev=!filter.sev||r.severity===filter.sev;
+      const hay=[r.user,r.reason,(r.tags||[]).join(','),(r.evidenceURL||''),(r.images||[]).join(' ')].join(' ').toLowerCase();
+      const okTerm=!term||hay.includes(term);
+      return okPf&&okSev&&okTerm;
+    });
+    const mode=sortSel.value;
+    arr.sort((a,b)=>{
+      if(mode==='date_desc') return (b.date||'').localeCompare(a.date||'');
+      if(mode==='date_asc')  return (a.date||'').localeCompare(b.date||'');
+      if(mode==='sev_desc')  return sevRank(b.severity)-sevRank(a.severity);
+      if(mode==='sev_asc')   return sevRank(a.severity)-sevRank(b.severity);
+      if(mode==='user_asc')  return (a.user||'').localeCompare(b.user||'');
+      return 0;
+    });
+    if(!arr.length){ tableWrap.innerHTML=`<div class="empty">Sin resultados con los filtros actuales.</div>`; return; }
+
+    const rows=arr.map(r=>{
+      const tags=(r.tags||[]).map(t=>`<span class="tag"><i class="fa fa-hashtag"></i>${escapeHtml(t)}</span>`).join(' ');
+      const pf=r.platform==='Discord'
+        ? `<span class="tag"><i class="fa-brands fa-discord"></i> Discord</span>`
+        : `<span class="tag"><i class="fa-brands fa-telegram"></i> Telegram</span>`;
+      const firstImg=(r.images&&r.images[0]) ? `<img class="thumb" src="${r.images[0]}" alt="evidence" onclick="event.stopPropagation(); openLightbox('${r.images[0]}')"/>` : '—';
+      return `<tr onclick="openDetail('${r.id}')" style="cursor:pointer">
+        <td style="width:160px">${pf}</td>
+        <td>
+          <div style="display:flex; align-items:center; gap:8px"><b>${escapeHtml(r.user)}</b>
+            <button class="btn tiny ghost" onclick="event.stopPropagation(); navigator.clipboard.writeText('${(r.user||'').replace(/'/g,'\\\'')}'); toast('Usuario copiado');"><i class="fa fa-copy"></i></button>
+          </div>
+          <div style="color:var(--muted); margin-top:6px">${escapeHtml(r.reason)}</div>
+          ${tags? `<div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap">${tags}</div>`:''}
+        </td>
+        <td style="width:110px"><span class="sev ${r.severity==='alta'?'high':r.severity==='media'?'mid':'low'}">${r.severity.toUpperCase()}</span></td>
+        <td style="width:130px">${r.date? new Date(r.date).toLocaleDateString():'—'}</td>
+        <td style="width:180px; display:flex; gap:8px; align-items:center">${firstImg}</td>
+      </tr>`;
+    }).join('');
+
+    tableWrap.innerHTML=`<table class="table">
+      <thead><tr><th>Plataforma</th><th>Usuario & motivo</th><th>Severidad</th><th>Fecha</th><th>Evidencias</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+  }
+
+  /* ===== Lightbox ===== */
+  const lightbox=byId('lightbox'), lightboxImg=byId('lightboxImg');
+  function openLightbox(src){ lightboxImg.src=src; lightbox.showModal(); }
+  function closeLightbox(){ lightbox.close(); lightboxImg.src=''; }
+
+  /* ===== Modales: Reporte ===== */
+  const dlg=byId('dlg'), dlgTitle=byId('dlgTitle');
+  const fPlatform=byId('fPlatform'), fUser=byId('fUser'), fSeverity=byId('fSeverity'), fDate=byId('fDate'),
+        fReason=byId('fReason'), fImages=byId('fImages'), fEvidenceURL=byId('fEvidenceURL'), fTags=byId('fTags'),
+        evPreview=byId('evPreview');
+
+  function renderEvPreview(){
+    if(!evidenceImgsTemp.length){
+      evPreview.innerHTML=`<div class="empty" style="padding:12px; background:var(--card); border:1px dashed var(--border); border-radius:12px">Sin imágenes cargadas</div>`;
+      return;
+    }
+    evPreview.innerHTML=evidenceImgsTemp.map((src,idx)=>`
+      <div class="ev-item">
+        <img src="${src}" alt="ev-${idx}" onclick="openLightbox('${src}')"/>
+        ${isAdmin? `<div class="ev-del" onclick="delEv(${idx})"><i class="fa fa-xmark"></i></div>`:''}
+      </div>`).join('');
+  }
+  function delEv(i){ evidenceImgsTemp.splice(i,1); renderEvPreview(); }
+  fImages.addEventListener('change', async (e)=>{
+    const files=[...e.target.files||[]];
+    for(const file of files){ if(file.type.startsWith('image/')) evidenceImgsTemp.push(await fileToDataURL(file)); }
+    renderEvPreview(); e.target.value='';
+  });
+
+  let editingReportId=null;
+  function openNew(){
+    dlgTitle.textContent='Nuevo reporte';
+    editingReportId=null;
+    fPlatform.value='Discord'; fUser.value=''; fSeverity.value='baja';
+    fDate.value=new Date().toISOString().slice(0,10); fReason.value=''; fEvidenceURL.value=''; fTags.value='';
+    evidenceImgsTemp=[]; renderEvPreview();
+    byId('btnSave').style.display='inline-flex';
+    [fPlatform,fUser,fSeverity,fDate,fReason,fEvidenceURL,fTags,fImages].forEach(el=>el.disabled=false);
+    dlg.showModal();
+  }
+  async function openDetail(id){
+    const r = reports.find(x=>x.id===id);
+    if(!r) return;
+    dlgTitle.textContent=isAdmin?'Editar reporte':'Detalle del reporte';
+    editingReportId = isAdmin ? id : null;
+    fPlatform.value=r.platform; fUser.value=r.user; fSeverity.value=r.severity; fDate.value=(r.date||'').slice(0,10);
+    fReason.value=r.reason||''; fEvidenceURL.value=''; fTags.value=(r.tags||[]).join(', ');
+    evidenceImgsTemp=[...(r.images||[])]; renderEvPreview();
+    const dis=!isAdmin; [fPlatform,fUser,fSeverity,fDate,fReason,fEvidenceURL,fTags,fImages].forEach(el=>el.disabled=dis);
+    byId('btnSave').style.display=dis?'none':'inline-flex';
+    dlg.showModal();
+  }
+  function closeDlg(){ dlg.close() }
+
+  /* ===== Admin ===== */
+  function renderAdmin(){
+    if(!reports.length){ byId('adminTable').innerHTML=`<div class="empty">Sin reportes aún.</div>`; }
+    else{
+      const rows=reports.map((r)=>`
+        <tr>
+          <td style="width:120px">${r.platform}</td>
+          <td>
+            <b>${escapeHtml(r.user)}</b>
+            <div style="color:var(--muted); margin-top:4px">${escapeHtml(r.reason)}</div>
+            ${(r.images&&r.images.length)? `<div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap">
+              ${r.images.slice(0,4).map(s=>`<img class="thumb" src="${s}" onclick="openLightbox('${s}')"/>`).join('')}
+            </div>`:''}
+          </td>
+          <td style="width:110px"><span class="sev ${r.severity==='alta'?'high':r.severity==='media'?'mid':'low'}">${r.severity.toUpperCase()}</span></td>
+          <td style="width:130px">${r.date? new Date(r.date).toLocaleDateString():'—'}</td>
+          <td class="row-actions" style="width:320px">
+            <button class="btn tiny ghost" onclick="openDetail('${r.id}')"><i class="fa fa-pen"></i> Editar</button>
+            <button class="btn tiny ghost" onclick="delReport('${r.id}')"><i class="fa fa-trash"></i> Eliminar</button>
+          </td>
+        </tr>`).join('');
+      byId('adminTable').innerHTML=`
+        <table class="table admin-table">
+          <thead><tr><th>Plataforma</th><th>Usuario & motivo</th><th>Severidad</th><th>Fecha</th><th>Acciones</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>`;
+    }
+
+    if(!allies.length){ byId('adminAllies').innerHTML=`<div class="empty">Sin aliados aún.</div>`; }
+    else{
+      const rowsA=allies.map((a,i)=>`
+        <tr>
+          <td style="width:80px">${a.logo? `<img src="${a.logo}" style="width:48px;height:48px;border-radius:50%;border:1px solid var(--border);object-fit:cover"/>`:'—'}</td>
+          <td><b>${escapeHtml(a.name)}</b><div style="color:var(--muted)">${escapeHtml(a.desc||'')}</div></td>
+          <td style="width:34%">${escapeHtml(a.invite)}</td>
+          <td style="width:20%">${(a.tags||[]).map(t=>`<span class="tag">${escapeHtml(t)}</span>`).join(' ')}</td>
+          <td class="row-actions" style="width:360px">
+            <button class="btn tiny ghost" onclick="openEditAlly(${i})"><i class="fa fa-pen"></i> Editar</button>
+            <button class="btn tiny ghost" onclick="delAlly(${i})"><i class="fa fa-trash"></i> Eliminar</button>
+            <button class="btn tiny primary" onclick="promoteAlly(${i})"><i class="fa fa-star"></i> Promocionar</button>
+          </td>
+        </tr>`).join('');
+      byId('adminAllies').innerHTML=`
+        <table class="table admin-table">
+          <thead><tr><th>Logo</th><th>Servidor</th><th>Invitación</th><th>Tags</th><th>Acciones</th></tr></thead>
+          <tbody>${rowsA}</tbody>
+        </table>`;
+    }
+
+    renderNewsEditor();
+    renderTickerEditor();
+    renderPromoEditor();
+  }
+  async function delReport(id){
+    if(!isAdmin){ toast('Solo admin'); return; }
+    if(!confirm('¿Eliminar este reporte?')) return;
+    const ok = await deleteReport(id);
+    if(ok){ await fetchReports(); renderTable(); renderAdmin(); toast('Eliminado'); }
+  }
+
+  byId('btnNew').addEventListener('click', openNew);
+  byId('btnExport').addEventListener('click', ()=>{
+    const blob=new Blob([JSON.stringify(reports,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='nexus_reportes.json'; a.click(); URL.revokeObjectURL(url);
+  });
+  byId('importFile').addEventListener('change', async (e)=>{
+    if(!isAdmin){ toast('Solo admin'); e.target.value=''; return; }
+    const f=e.target.files?.[0]; if(!f) return;
+    try{
+      const arr=JSON.parse(await f.text());
+      if(!Array.isArray(arr)) throw new Error('formato inválido');
+      for(const x of arr){
+        const payload = {
+          platform:(x.platform==='Telegram')?'telegram':'discord',
+          username:String(x.user||'').slice(0,80),
+          severity:['baja','media','alta'].includes((x.severity||'').toLowerCase())?(x.severity||'').toLowerCase():'baja',
+          date_reported:x.date||new Date().toISOString(),
+          reason:String(x.reason||'').slice(0,2000),
+          evidence_urls:Array.isArray(x.images)? x.images.filter(s=>typeof s==='string').slice(0,8):[],
+          tags:Array.isArray(x.tags)? x.tags.slice(0,12).map(t=>String(t).slice(0,30)):[]
+        };
+        await supabase.from('reports').insert(payload);
+      }
+      await fetchReports();
+      // Limpia filtros/búsqueda para que se vean los nuevos
+      filter={pf:'',sev:''};
+      document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
+      q.value='';
+      renderTable(); renderAdmin(); toast('Importado');
+    }catch(err){ toast('No se pudo importar: '+err.message) }
+    e.target.value='';
+  });
+
+  /* ===== Aliados público ===== */
+  const allyWrap=byId('allyWrap');
+  function renderAllies(){
+    if(!allies.length){ allyWrap.innerHTML=`<div class="empty">Aún no hay servidores aliados.</div>`; return; }
+    allyWrap.innerHTML=`<div class="ally-grid">
+      ${allies.map(a=>`
+        <div class="ally">
+          <img class="logo" src="${a.logo || 'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2256%22 height=%2256%22><rect width=%2256%22 height=%2256%22 rx=%2228%22 fill=%22%23101722%22/></svg>'}" alt="logo"/>
+          <div style="display:flex; flex-direction:column; gap:6px">
+            <div class="name">${escapeHtml(a.name)}</div>
+            <div class="desc">${escapeHtml(a.desc||'')}</div>
+            ${a.tags?.length? `<div class="tags">${a.tags.map(t=>`<span class="tag">${escapeHtml(t)}</span>`).join(' ')}</div>`:''}
+            <div><a class="btn primary tiny" target="_blank" rel="noopener" href="${a.invite}"><i class="fa fa-door-open"></i> Unirse</a></div>
+          </div>
+        </div>`).join('')}
+    </div>`;
+  }
+
+  /* ===== Admin Aliados ===== */
+  const dlgAlly=byId('dlgAlly'), dlgAllyTitle=byId('dlgAllyTitle'),
+        aName=byId('aName'), aInvite=byId('aInvite'), aDesc=byId('aDesc'), aTags=byId('aTags'),
+        aLogo=byId('aLogo'), aLogoPrev=byId('aLogoPrev'), aLogoClear=byId('aLogoClear');
+
+  aLogo.addEventListener('change', async (e)=>{
+    const f=e.target.files?.[0]; if(!f) return;
+    if(!f.type.startsWith('image/')){ toast('Archivo no es imagen'); return; }
+    allyLogoTemp=await fileToDataURL(f); aLogoPrev.src=allyLogoTemp; aLogoClear.style.display='inline-flex'; e.target.value='';
+  });
+  aLogoClear.addEventListener('click', ()=>{ allyLogoTemp=''; aLogoPrev.src=''; aLogoClear.style.display='none'; });
+
+  function openNewAlly(){ dlgAllyTitle.textContent='Nuevo aliado'; editAllyIndex=null;
+    aName.value=''; aInvite.value=''; aDesc.value=''; aTags.value=''; allyLogoTemp=''; aLogoPrev.src=''; aLogoClear.style.display='none'; dlgAlly.showModal(); }
+  function openEditAlly(i){
+    const a=allies[i]; editAllyIndex=i; dlgAllyTitle.textContent='Editar aliado';
+    aName.value=a.name||''; aInvite.value=a.invite||''; aDesc.value=a.desc||''; aTags.value=(a.tags||[]).join(', ');
+    allyLogoTemp=a.logo||''; aLogoPrev.src=allyLogoTemp||''; aLogoClear.style.display=allyLogoTemp?'inline-flex':'none'; dlgAlly.showModal();
+  }
+  function closeDlgAlly(){ dlgAlly.close() }
+  byId('btnNewAlly').addEventListener('click', openNewAlly);
+  byId('btnSaveAlly').addEventListener('click', async ()=>{
+    if(!isAdmin){ toast('Solo admin'); return; }
+    const p={ name:aName.value.trim(), invite:aInvite.value.trim(), desc:aDesc.value.trim(),
+      tags:(aTags.value||'').split(',').map(t=>t.trim()).filter(Boolean), logo:allyLogoTemp||'' };
+    if(!p.name||!p.invite){ toast('Nombre e Invitación son obligatorios'); return; }
+    if(!isDiscordInvite(p.invite)){ toast('Debe ser un enlace válido de Discord'); return; }
+    if(editAllyIndex===null){
+      const rec = await insertAlly(p); if(rec){ allies.unshift(rec); dlgAlly.close(); renderAllies(); renderAdmin(); toast('Aliado guardado'); }
+    }else{
+      const ok = await updateAlly(allies[editAllyIndex].id, p);
+      if(ok){ allies[editAllyIndex]={...p, id:allies[editAllyIndex].id}; dlgAlly.close(); await fetchAllies(); renderAllies(); renderAdmin(); toast('Aliado actualizado'); }
+    }
+  });
+  async function delAlly(i){
+    if(!isAdmin){ toast('Solo admin'); return; }
+    if(!confirm('¿Eliminar este aliado?')) return;
+    const id = allies[i].id;
+    const ok = await deleteAlly(id);
+    if(ok){
+      allies.splice(i,1);
+      renderAllies(); renderAdmin(); toast('Aliado eliminado');
+      await fetchPromo();
+    }
+  }
+  async function promoteAlly(i){
+    if(!isAdmin){ toast('Solo admin'); return; }
+    const id = allies[i].id;
+    await setPromotion(id);
+  }
+
+  /* ===== Admin: Config (Carrusel + Ticker + Promo) ===== */
+  function renderNewsEditor(){
+    const list = byId('newsList');
+    if(!news.length){ list.innerHTML = `<div class="empty" style="padding:12px">Sin mensajes aún.</div>`; }
+    else{
+      list.innerHTML = `
+        <table class="table admin-table">
+          <thead><tr><th style="width:140px">Icono</th><th>Texto</th><th style="width:28%">Link</th><th style="width:180px">Acciones</th></tr></thead>
+          <tbody>
+            ${news.map((n,i)=>`
+              <tr>
+                <td><span class="tag"><i class="fa ${n.icon||'fa-circle-info'}"></i> ${escapeHtml(n.icon||'')}</span></td>
+                <td>${escapeHtml(n.text||'')}</td>
+                <td>${escapeHtml(n.href||'')}</td>
+                <td class="row-actions">
+                  <button class="btn tiny ghost" onclick="editNews(${i})"><i class="fa fa-pen"></i> Editar</button>
+                  <button class="btn tiny ghost" onclick="delNews(${i})"><i class="fa fa-trash"></i> Eliminar</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>`;
+    }
+    renderCarousel();
+  }
+  let editingNewsIndex=null;
+  byId('btnAddNews').addEventListener('click', ()=>{
+    const icon=byId('newsIcon').value.trim()||'fa-circle-info';
+    const text=byId('newsText').value.trim();
+    const href=byId('newsHref').value.trim();
+    if(!text){ toast('El texto es obligatorio'); return; }
+    const item={icon, text, href: href || undefined};
+    if(editingNewsIndex===null) news.push(item); else news[editingNewsIndex]=item;
+    write(KEY_NEWS, news); byId('newsIcon').value=''; byId('newsText').value=''; byId('newsHref').value=''; editingNewsIndex=null;
+    renderNewsEditor(); toast('Guardado');
+  });
+  function editNews(i){
+    const n=news[i]; editingNewsIndex=i;
+    byId('newsIcon').value=n.icon||''; byId('newsText').value=n.text||''; byId('newsHref').value=n.href||'';
+    toast('Editando noticia…');
+  }
+  function delNews(i){
+    if(!confirm('¿Eliminar este mensaje?')) return;
+    news.splice(i,1); write(KEY_NEWS,news); renderNewsEditor(); toast('Eliminado');
+  }
+  function renderTickerEditor(){
+    byId('tickerText').value = ticker.text||'';
+    byId('tickerSpeed').value = ticker.speed||30;
+    renderTicker();
+  }
+  byId('btnSaveTicker').addEventListener('click', ()=>{
+    const t = byId('tickerText').value.trim();
+    const s = Number(byId('tickerSpeed').value)||30;
+    ticker = {text:t, speed:Math.max(8, Math.min(120, s))};
+    write(KEY_TICK, ticker); renderTicker(); toast('Ticker actualizado');
+  });
+  function renderPromoEditor(){
+    const sel = byId('promoSelect');
+    sel.innerHTML = allies.length ? allies.map((a,i)=>`<option value="${a.id}">${escapeHtml(a.name)}</option>`).join('') : '<option>(sin aliados)</option>';
+    byId('btnSetPromo').onclick = async ()=>{
+      const id = sel.value; if(!id){ toast('Selecciona un aliado'); return; }
+      await setPromotion(id);
+    };
+    byId('btnClearPromo').onclick = async ()=>{ await clearPromotion(); };
+  }
+
+  /* ===== Inicio ===== */
+  async function loadAll(){
+    await fetchAllies();
+    await fetchReports();
+    await fetchPromo();
+    renderTable(); renderAllies(); renderAdmin();
+  }
+
+  // ====== Guardar: asegura un solo listener y recarga limpia ======
+  (function bindSaveOnce(){
+    const oldBtn = byId('btnSave');
+    const newBtn = oldBtn.cloneNode(true);              // clona sin listeners
+    oldBtn.parentNode.replaceChild(newBtn, oldBtn);     // reemplaza en el DOM
+
+    newBtn.addEventListener('click', async ()=>{
+      if(!isAdmin){ toast('Solo admin'); return; }
+      const okUser = fUser.value.trim();
+      const okReason = fReason.value.trim();
+      if(!okUser || !okReason){ toast('Usuario y Motivo son obligatorios'); return; }
+
+      newBtn.disabled = true; newBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Guardando…';
+      try{
+        let done=false;
+        if(editingReportId===null){
+          done = await insertReport();
+        }else{
+          done = await updateReport(editingReportId);
+        }
+        if(done){
+          dlg.close();
+          await fetchReports();
+          // Limpia filtros/búsqueda para que NO se oculten los nuevos
+          filter={pf:'',sev:''};
+          document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
+          q.value='';
+          renderTable(); renderAdmin();
+          toast(editingReportId===null ? 'Reporte guardado' : 'Reporte actualizado');
+        }
+      }finally{
+        newBtn.disabled = false; newBtn.innerHTML = '<i class="fa fa-floppy-disk"></i> Guardar';
+      }
+    });
+  })();
+
+  window.addEventListener('keydown',(ev)=>{ if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='k'){ev.preventDefault(); q.focus();} });
+
+  // Init
+  (async function init(){
+    await refreshAuthState();
+    const initial=(location.hash.replace('#/','')||'reportes');
+    setTab(initial);
+    renderCarousel();
+    renderTicker();
+    await loadAll();
+  })();
+</script>
+
+
+</body>
+</html>
